@@ -1,0 +1,8 @@
+{
+  "devDependencies": {
+    "msw": "^2.11.5"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.17.1"
+  }
+}

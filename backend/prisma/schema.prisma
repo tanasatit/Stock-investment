@@ -1,0 +1,48 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id            String   @id @default(uuid())
+  displayName   String
+  email         String   @unique
+  preferences   Json
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  recommendations Recommendation[]
+}
+
+model Stock {
+  symbol       String   @id
+  name         String
+  exchange     String
+  latestPrice  Decimal
+  currency     String
+  lastUpdated  DateTime
+  trendScore   Float
+}
+
+model Recommendation {
+  id             String   @id @default(uuid())
+  userId         String?
+  symbol         String
+  rationale      String
+  relevanceScore Float
+  createdAt      DateTime @default(now())
+  source         String
+  user           User?    @relation(fields: [userId], references: [id])
+}
+
+model MarketHighlight {
+  id             String   @id @default(uuid())
+  title          String
+  summary        String
+  relatedSymbols String[]
+  severity       String
+  timestamp      DateTime @default(now())
+}
