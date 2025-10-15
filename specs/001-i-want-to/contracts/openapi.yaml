@@ -1,0 +1,129 @@
+openapi: 3.0.3
+info:
+  title: Stock Recommend API
+  version: 0.1.0
+servers:
+  - url: https://api.example.com
+paths:
+  /trends:
+    get:
+      summary: Get latest stock trends and daily highlights
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  trends:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        symbol:
+                          type: string
+                        name:
+                          type: string
+                        trend_score:
+                          type: number
+                  highlights:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                        title:
+                          type: string
+                        summary:
+                          type: string
+  /prices/{symbol}:
+    get:
+      summary: Get real-time price for a symbol
+      parameters:
+        - name: symbol
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  symbol:
+                    type: string
+                  price:
+                    type: number
+                  currency:
+                    type: string
+                  timestamp:
+                    type: string
+  /recommendations:
+    get:
+      summary: Get recommendations for the current user (or general if unauthenticated)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                    symbol:
+                      type: string
+                    rationale:
+                      type: string
+                    relevance_score:
+                      type: number
+  /preferences:
+    get:
+      summary: Get current user's preferences
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  watchlist:
+                    type: array
+                    items:
+                      type: string
+                  sectors:
+                    type: array
+                    items:
+                      type: string
+                  risk_tolerance:
+                    type: string
+    post:
+      summary: Update user's preferences
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                watchlist:
+                  type: array
+                  items:
+                    type: string
+                sectors:
+                  type: array
+                  items:
+                    type: string
+                risk_tolerance:
+                  type: string
+      responses:
+        '200':
+          description: Preferences updated
