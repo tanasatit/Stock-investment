@@ -9,13 +9,13 @@
 - [x] T006 [P] Set up Jest and React Testing Library in frontend/, Jest and Supertest in backend/
 
 ## Phase 2: Foundational
-- [ ] T007 Set up PostgreSQL and Redis (local or Docker) for development
-- [ ] T008 [P] Implement base User, Stock, Recommendation, MarketHighlight models in backend/src/models/
-- [ ] T009 [P] Implement database migration scripts in backend/
-- [ ] T010 [P] Implement base API server with Fastify/Express in backend/src/api/
-- [ ] T011 [P] Implement WebSocket (Socket.IO) server in backend/src/api/
-- [ ] T012 [P] Set up Tailwind CSS in frontend/
-- [ ] T013 [P] Set up Next.js routing and base layout in frontend/src/pages/
+- [x] T007 Set up PostgreSQL and Redis (local or Docker) for development
+- [x] T008 [P] Implement base User, Stock, Recommendation, MarketHighlight models in backend/src/models/
+- [x] T009 [P] Implement database migration scripts in backend/
+- [x] T010 [P] Implement base API server with Fastify/Express in backend/src/api/
+- [x] T011 [P] Implement WebSocket (Socket.IO) server in backend/src/api/
+- [x] T012 [P] Set up Tailwind CSS in frontend/
+- [x] T013 [P] Set up Next.js routing and base layout in frontend/src/pages/
 
 ## Phase 3: User Story 1 - Instantly See Stock Trends & Recommendations (P1)
 - [ ] T014 [US1] Implement /trends endpoint in backend/src/api/trends.ts
